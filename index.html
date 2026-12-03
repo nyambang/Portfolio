@@ -685,10 +685,20 @@
                             <textarea id="sender-message" rows="4" required placeholder="Hi Emmanuel, we reviewed your portfolio and would like to connect regarding..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-brand-950/80 border border-slate-200 dark:border-gold-400/30 text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-emerald-200/40 focus:outline-none focus:border-brand-600 dark:focus:border-gold-400"></textarea>
                         </div>
 
-                        <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-xs">
-                            <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
-                            <span>Compose Email to Emmanuel</span>
-                        </button>
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-xs">
+                                <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                                <span>Send via Gmail</span>
+                            </button>
+                            <button type="button" onclick="openDefaultMailApp()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 dark:bg-brand-950/80 dark:hover:bg-brand-900 border border-slate-200 dark:border-gold-400/30 text-slate-700 dark:text-emerald-100 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="mail" class="w-4 h-4 text-gold-500"></i>
+                                <span>Mail App</span>
+                            </button>
+                            <button type="button" onclick="copyDraftEmail()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 dark:bg-brand-950/80 dark:hover:bg-brand-900 border border-slate-200 dark:border-gold-400/30 text-slate-700 dark:text-emerald-100 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="copy" class="w-4 h-4 text-gold-500"></i>
+                                <span>Copy Draft</span>
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -766,4 +776,160 @@
         // Project Category Filtering
         const filterBtns = document.querySelectorAll('.filter-btn');
         const projectCards = document.querySelectorAll('.project-card');
-// ... existing code ... -->
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-brand-600', 'text-white');
+                    b.classList.add('text-slate-600', 'dark:text-emerald-200/70');
+                });
+                btn.classList.add('active', 'bg-brand-600', 'text-white');
+                btn.classList.remove('text-slate-600', 'dark:text-emerald-200/70');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Toast Notification Helper
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-3 rounded-xl bg-brand-700 text-white text-xs font-semibold shadow-lg border border-gold-400/40 flex items-center gap-2 pointer-events-auto transition-opacity duration-300';
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Reliable Clipboard Copy Helper (Uses execCommand for iFrame compatibility)
+        function copyTextToClipboard(text, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied to clipboard!`);
+            } catch (err) {
+                showToast(`Could not copy ${label}.`);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyContact(value, label) {
+            copyTextToClipboard(value, label);
+        }
+
+        // Helper to build formatted email subject & body
+        function getDraftEmailData() {
+            const nameInput = document.getElementById('sender-name').value.trim();
+            const subjectSelect = document.getElementById('sender-subject').value;
+            const messageInput = document.getElementById('sender-message').value.trim();
+
+            const subject = `[Portfolio Inquiry] ${subjectSelect}${nameInput ? ' — ' + nameInput : ''}`;
+            const body = `${messageInput || 'Hi Emmanuel,\n\nI came across your portfolio and would like to connect regarding an opportunity.'}\n\nBest regards,\n${nameInput || 'Prospective Connection'}`;
+
+            return {
+                to: 'emmanuelchristian2003@gmail.com',
+                subject,
+                body
+            };
+        }
+
+        // Primary Form Submit: Opens Pre-Filled Gmail Web Compose in New Tab
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const { to, subject, body } = getDraftEmailData();
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            showToast('Opening Gmail compose window...');
+        });
+
+        // Secondary Option: Opens Default System Mail App (mailto:)
+        function openDefaultMailApp() {
+            const { to, subject, body } = getDraftEmailData();
+            const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const tempLink = document.createElement('a');
+            tempLink.href = mailtoUrl;
+            tempLink.target = '_blank';
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink);
+            showToast('Launching default mail client...');
+        }
+
+        // Fallback Option: Copies Complete Draft for Manual Pasting
+        function copyDraftEmail() {
+            const { to, subject, body } = getDraftEmailData();
+            const fullDraft = `To: ${to}\nSubject: ${subject}\n\n${body}`;
+            copyTextToClipboard(fullDraft, 'Full email draft');
+        }
+
+        // Case Study Modal Data & Handlers
+        const modalContent = {
+            fyp: {
+                badge: 'Final Year Project • MBB3743 (2026)',
+                title: 'The Relative Advantage of TikTok and Its Perceived Impact on Business Value',
+                body: `
+                    <p><strong>Research Scope:</strong> Conducted an empirical quantitative study examining how TikTok's relative advantages—such as algorithmic discovery, short-form engagement, and low barrier to entry—translate into perceived business value among university students in Sibu, Sarawak.</p>
+                    <p><strong>Methodology & Tools:</strong> Designed structured survey instruments, collected and cleaned respondent datasets in <strong>Microsoft Excel</strong>, and evaluated statistical relationships across key adoption variables.</p>
+                    <p><strong>Deliverable:</strong> Synthesized data visualizations and research conclusions into an A1 academic poster presentation at the University of Technology Sarawak.</p>
+                `
+            },
+            tiktok: {
+                badge: 'Digital Commerce • 2026 – Present',
+                title: 'TikTok Shop Affiliate Operations & Performance Optimization',
+                body: `
+                    <p><strong>Role & Execution:</strong> Managed end-to-end affiliate product selection, short-form promotional content creation, and storefront optimization on TikTok Shop.</p>
+                    <p><strong>Analytics & Optimization:</strong> Monitored click-through rates, video retention, audience reach, and conversion metrics to iterate content hooks and improve product visibility.</p>
+                `
+            },
+            toastmasters: {
+                badge: 'Leadership & Communication • 2024 – 2025',
+                title: 'UTS Toastmasters Club Communication Development',
+                body: `
+                    <p><strong>Structured Speaking:</strong> Delivered prepared speeches focusing on vocal variety, clear message organization, and audience engagement.</p>
+                    <p><strong>Impromptu & Team Skills:</strong> Practiced quick analytical thinking during Table Topics sessions while supporting club meeting roles and constructive peer evaluations.</p>
+                `
+            }
+        };
+
+        function openModal(key) {
+            const data = modalContent[key];
+            if (!data) return;
+            document.getElementById('modal-badge').textContent = data.badge;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-body').innerHTML = data.body;
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'detail-modal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
