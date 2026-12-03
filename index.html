@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Christian Nyambang | Business Administration Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (Pinned UMD Build for Reliable Rendering) -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f2f7f4',
+                            100: '#dfece4',
+                            500: '#1b5e3a',
+                            600: '#14492d',
+                            700: '#0f3822',
+                            900: '#092215',
+                        },
+                        gold: {
+                            50: '#fbf8ee',
+                            100: '#f5edd4',
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#a67f1a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar & smooth transitions */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b7cbbd;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1f4230;
+        }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .fairway-pattern {
+            background-image: radial-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .dark .fairway-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-700 dark:bg-[#07160e] dark:text-slate-100 fairway-pattern transition-colors duration-300 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav bg-white/95 dark:bg-[#07160e]/85 border-b border-slate-100 dark:border-gold-500/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Monogram / Brand -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-white dark:bg-brand-600 text-brand-700 dark:text-gold-400 border border-brand-600/30 dark:border-gold-400/50 flex items-center justify-center font-display font-bold text-sm tracking-tight transition-transform group-hover:scale-105 shadow-xs">
+                    ECN
+                </div>
+                <span class="font-display font-bold text-slate-900 dark:text-white tracking-wide uppercase hidden sm:inline">
+                    EMMANUEL C. NYAMBANG
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-500 dark:text-emerald-100/80">
+                <a href="#about" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">About</a>
+                <a href="#projects" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">Featured Work</a>
+                <a href="#experience" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">Experience</a>
+                <a href="#education" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">Education</a>
+                <a href="#skills" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">Skills</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" aria-label="Toggle dark mode" class="p-2.5 rounded-xl bg-white border border-slate-200 dark:border-gold-500/25 text-slate-700 dark:text-gold-400 hover:border-brand-600/40 dark:hover:bg-brand-900/50 transition-colors">
+                    <span class="block dark:hidden"><i data-lucide="moon" class="w-4 h-4"></i></span>
+                    <span class="hidden dark:block"><i data-lucide="sun" class="w-4 h-4"></i></span>
+                </button>
+
+                <!-- Contact CTA (Primary Green Accent) -->
+                <a href="#contact" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-all shadow-xs">
+                    Get in Touch
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2.5 rounded-xl bg-white border border-slate-200 dark:border-gold-500/25 text-slate-700 dark:text-gold-400">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0b2115] border-b border-slate-100 dark:border-gold-500/20 px-4 pt-2 pb-5 space-y-1">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-brand-900/50">About</a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-brand-900/50">Featured Work</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-brand-900/50">Experience</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-brand-900/50">Education</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-emerald-100 hover:bg-slate-50 dark:hover:bg-brand-900/50">Skills</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left Text Column -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-gold-400/50 text-slate-600 dark:text-gold-400 text-xs font-medium tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                    Available for Internships & Graduate Roles • Sarawak, Malaysia
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.12]">
+                    EMMANUEL CHRISTIAN <span class="text-brand-600 dark:text-gold-400">NYAMBANG</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl font-medium text-slate-600 dark:text-emerald-200/90">
+                    Business Administration Undergraduate • Digital Commerce & Quantitative Research
+                </p>
+
+                <p class="text-base text-slate-500 dark:text-emerald-100/70 leading-relaxed max-w-2xl">
+                    Detail-oriented Business Administration undergraduate at the University of Technology Sarawak with hands-on experience in TikTok Shop e-commerce operations, quantitative market research, and Excel data analysis.
+                </p>
+
+                <!-- Hero Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <a href="#projects" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+                        <span>Explore Projects & Research</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                    </a>
+                    <button onclick="copyContact('emmanuelchristian2003@gmail.com', 'Email address')" class="px-5 py-3.5 rounded-xl bg-white dark:bg-[#0b2115] border border-slate-200 hover:border-brand-600/40 dark:border-gold-400/50 text-slate-700 dark:text-gold-100 font-semibold text-sm transition-all flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-gold-500"></i>
+                        <span>Copy Email</span>
+                    </button>
+                </div>
+
+                <!-- Quick Contact Meta -->
+                <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500 dark:text-emerald-200/70">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-gold-500"></i>
+                        014-2346319
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-gold-500"></i>
+                        emmanuelchristian2003@gmail.com
+                    </span>
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="flag" class="w-4 h-4 text-gold-500"></i>
+                        Sibu / Kuching, Sarawak
+                    </span>
+                </div>
+            </div>
+
+            <!-- Right Profile & Quick Stats Card (Ultra-Clean White Scorecard) -->
+            <div class="lg:col-span-5">
+                <div class="relative bg-white dark:bg-[#0b2115] border border-slate-200 dark:border-gold-400/60 rounded-3xl p-6 sm:p-8 shadow-lg shadow-slate-100 dark:shadow-none">
+                    <!-- Subtle Gold & Green Top Trim -->
+                    <div class="absolute top-0 left-10 right-10 h-1 bg-gradient-to-r from-brand-600 via-gold-400 to-brand-600 rounded-b-full"></div>
+
+                    <div class="flex items-center gap-4 pb-6 border-b border-slate-100 dark:border-gold-500/20">
+                        <!-- Clean White Monogram Avatar with Green & Gold Trim -->
+                        <div class="w-20 h-20 rounded-2xl bg-white dark:bg-brand-800 text-brand-700 dark:text-gold-400 flex flex-col items-center justify-center shrink-0 border-2 border-brand-600/25 dark:border-gold-400/70 shadow-xs">
+                            <span class="font-display font-extrabold text-2xl tracking-wider">ECN</span>
+                            <span class="text-[10px] uppercase tracking-widest text-gold-600 dark:text-white/90 font-semibold mt-0.5">BBA (Hons)</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">Academic Scorecard</span>
+                            <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-0.5">University of Technology Sarawak</h2>
+                            <p class="text-sm text-slate-500 dark:text-emerald-200/70">School of Business & Management</p>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Metrics -->
+                    <div class="grid grid-cols-2 gap-4 py-6">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-brand-900/40 border border-slate-100 dark:border-gold-500/20">
+                            <p class="text-xs font-medium text-slate-400 dark:text-emerald-200/60">Degree Track</p>
+                            <p class="font-display font-bold text-slate-900 dark:text-white text-base mt-1">BBA (Hons)</p>
+                            <p class="text-xs text-brand-600 dark:text-gold-400 font-medium mt-0.5">2023 – Ongoing</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-brand-900/40 border border-slate-100 dark:border-gold-500/20">
+                            <p class="text-xs font-medium text-slate-400 dark:text-emerald-200/60">English Proficiency</p>
+                            <p class="font-display font-bold text-slate-900 dark:text-white text-base mt-1">MUET Band 4</p>
+                            <p class="text-xs text-brand-600 dark:text-gold-400 font-medium mt-0.5">Bilingual (EN / BM)</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-brand-900/40 border border-slate-100 dark:border-gold-500/20">
+                            <p class="text-xs font-medium text-slate-400 dark:text-emerald-200/60">Core Focus</p>
+                            <p class="font-display font-bold text-slate-900 dark:text-white text-base mt-1">E-Commerce</p>
+                            <p class="text-xs text-brand-600 dark:text-gold-400 font-medium mt-0.5">TikTok Shop Analytics</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white dark:bg-brand-900/40 border border-slate-100 dark:border-gold-500/20">
+                            <p class="text-xs font-medium text-slate-400 dark:text-emerald-200/60">Leadership</p>
+                            <p class="font-display font-bold text-slate-900 dark:text-white text-base mt-1">Toastmasters</p>
+                            <p class="text-xs text-brand-600 dark:text-gold-400 font-medium mt-0.5">UTS Club Member</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-between text-xs text-slate-400 dark:text-emerald-200/60">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            Verified Academic & Project Record
+                        </span>
+                        <button onclick="window.print()" class="inline-flex items-center gap-1.5 font-semibold text-brand-600 dark:text-gold-400 hover:underline transition-colors">
+                            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                            Print / Save PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-3xl p-8 sm:p-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-gold-500/20">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">01 / Profile Summary</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">About Me</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-brand-900/70 border border-slate-200 dark:border-gold-400/50 text-slate-600 dark:text-gold-300">Quantitative Analysis</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-brand-900/70 border border-slate-200 dark:border-gold-400/50 text-slate-600 dark:text-gold-300">Digital Storefronts</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-brand-900/70 border border-slate-200 dark:border-gold-400/50 text-slate-600 dark:text-gold-300">Public Speaking</span>
+                </div>
+            </div>
+            <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-emerald-100/80 leading-relaxed">
+                Detail-oriented Business Administration undergraduate with hands-on experience in e-commerce operations, quantitative market research, and Excel data analysis. Proven ability to manage digital storefronts, organize survey data into actionable insights, and communicate effectively across team and public-speaking settings.
+            </p>
+        </div>
+    </section>
+
+    <!-- Featured Work & Case Studies (Interactive Filter) -->
+    <section id="projects" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">02 / Case Studies & Initiatives</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Featured Work & Research</h2>
+            </div>
+
+            <!-- Interactive Filter Pills -->
+            <div class="inline-flex p-1 rounded-xl bg-white dark:bg-[#0b2115] border border-slate-200 dark:border-gold-500/25 self-start">
+                <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition-all">
+                    All Work
+                </button>
+                <button data-filter="research" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-emerald-200/70 hover:text-brand-600 dark:hover:text-gold-400 transition-all">
+                    Research
+                </button>
+                <button data-filter="ecommerce" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-emerald-200/70 hover:text-brand-600 dark:hover:text-gold-400 transition-all">
+                    E-Commerce
+                </button>
+                <button data-filter="leadership" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-emerald-200/70 hover:text-brand-600 dark:hover:text-gold-400 transition-all">
+                    Leadership
+                </button>
+            </div>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="project-grid">
+            <!-- Card 1: Final Year Project -->
+            <article data-category="research" class="project-card group bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-brand-600/40 hover:shadow-md transition-all">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-gold-500/15 text-gold-600 dark:text-gold-400 border border-gold-400/50">
+                            MBB3743 • 2026
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug group-hover:text-brand-600 dark:group-hover:text-gold-400 transition-colors">
+                        The Relative Advantage of TikTok & Perceived Impact on Business Value
+                    </h3>
+
+                    <p class="mt-3 text-sm text-slate-500 dark:text-emerald-100/75 leading-relaxed">
+                        Quantitative study conducted among university students in Sibu, Sarawak. Collected, cleaned, and analyzed respondent survey datasets in Microsoft Excel, translating key statistical findings into an A1 academic research poster.
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-gold-500/20">
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Microsoft Excel</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Survey Analytics</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">A1 Poster</span>
+                    </div>
+                    <button onclick="openModal('fyp')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-brand-600 text-slate-800 hover:text-white dark:bg-brand-600 dark:hover:bg-brand-700 dark:text-white border border-slate-200 hover:border-brand-600 dark:border-gold-400/30 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                        <span>View Research Breakdown</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-brand-600 group-hover:text-gold-300"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 2: TikTok Shop Affiliate Creator -->
+            <article data-category="ecommerce" class="project-card group bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-brand-600/40 hover:shadow-md transition-all">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-gold-500/15 text-gold-600 dark:text-gold-400 border border-gold-400/50">
+                            2026 – Present
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug group-hover:text-brand-600 dark:group-hover:text-gold-400 transition-colors">
+                        TikTok Shop E-Commerce & Affiliate Operations
+                    </h3>
+
+                    <p class="mt-3 text-sm text-slate-500 dark:text-emerald-100/75 leading-relaxed">
+                        Operated as a TikTok Shop Affiliate Creator, analyzing engagement metrics, audience reach, and conversion rates to refine content strategies, optimize product positioning, and drive measurable product visibility.
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-gold-500/20">
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Conversion Tracking</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Digital Marketing</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Competitor Analysis</span>
+                    </div>
+                    <button onclick="openModal('tiktok')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-brand-600 text-slate-800 hover:text-white dark:bg-brand-600 dark:hover:bg-brand-700 dark:text-white border border-slate-200 hover:border-brand-600 dark:border-gold-400/30 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                        <span>View Operations Workflow</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-brand-600 group-hover:text-gold-300"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 3: UTS Toastmasters Club -->
+            <article data-category="leadership" class="project-card group bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-brand-600/40 hover:shadow-md transition-all">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-5">
+                        <div class="w-11 h-11 rounded-2xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center">
+                            <i data-lucide="mic" class="w-5 h-5"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-gold-500/15 text-gold-600 dark:text-gold-400 border border-gold-400/50">
+                            2024 – 2025
+                        </span>
+                    </div>
+
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug group-hover:text-brand-600 dark:group-hover:text-gold-400 transition-colors">
+                        Public Speaking & Leadership Development (UTS Toastmasters)
+                    </h3>
+
+                    <p class="mt-3 text-sm text-slate-500 dark:text-emerald-100/75 leading-relaxed">
+                        Active member of UTS Toastmasters Club, delivering structured prepared speeches and impromptu presentations to strengthen persuasive communication, active listening, and collaborative team dynamics.
+                    </p>
+                </div>
+
+                <div class="mt-6 pt-5 border-t border-slate-100 dark:border-gold-500/20">
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Public Speaking</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Active Listening</span>
+                        <span class="px-2.5 py-1 rounded-md bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-transparent text-xs font-medium text-slate-600 dark:text-emerald-200">Team Communication</span>
+                    </div>
+                    <button onclick="openModal('toastmasters')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-brand-600 text-slate-800 hover:text-white dark:bg-brand-600 dark:hover:bg-brand-700 dark:text-white border border-slate-200 hover:border-brand-600 dark:border-gold-400/30 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                        <span>View Communication Highlights</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-brand-600 group-hover:text-gold-300"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Experience & Education Two-Column Timeline -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            
+            <!-- Experience Column -->
+            <div id="experience">
+                <div class="mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">03 / Practical Track Record</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Experience</h2>
+                </div>
+
+                <div class="relative pl-6 border-l border-slate-200 dark:border-gold-400/50 space-y-8">
+                    <!-- Item 1 -->
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-brand-600 ring-4 ring-white dark:ring-[#07160e]"></span>
+                        <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-gold-400">2026 – Present</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900 border border-slate-200 dark:border-gold-500/30 text-slate-600 dark:text-emerald-200">TikTok Shop</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">Affiliate Creator</h3>
+                            <p class="text-sm text-slate-500 dark:text-emerald-100/75 mt-2 leading-relaxed">
+                                Analyzed engagement metrics, audience reach, and conversion rates to refine content strategies and drive product visibility.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-gold-500 ring-4 ring-white dark:ring-[#07160e]"></span>
+                        <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gold-400">2026</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900 border border-slate-200 dark:border-gold-500/30 text-slate-600 dark:text-emerald-200">University of Technology Sarawak</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">Lead Student Researcher (Final Year Project)</h3>
+                            <ul class="text-sm text-slate-500 dark:text-emerald-100/75 mt-2 space-y-2 list-disc list-inside leading-relaxed">
+                                <li>Conducted quantitative research on <em>The Relative Advantage of TikTok and Its Perceived Impact on Business Value</em> among students in Sibu, Sarawak.</li>
+                                <li>Collected, cleaned, and analyzed respondent survey data in Microsoft Excel, presenting key statistical insights via an A1 academic research poster.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-slate-300 dark:bg-brand-600 ring-4 ring-white dark:ring-[#07160e]"></span>
+                        <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gold-400">2024 – 2025</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900 border border-slate-200 dark:border-gold-500/30 text-slate-600 dark:text-emerald-200">UTS Toastmasters Club</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">Active Member</h3>
+                            <p class="text-sm text-slate-500 dark:text-emerald-100/75 mt-2 leading-relaxed">
+                                Delivered prepared speeches and impromptu presentations to strengthen structured public speaking, active listening, and team communication skills.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Column -->
+            <div id="education">
+                <div class="mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">04 / Academic Background</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Education</h2>
+                </div>
+
+                <div class="relative pl-6 border-l border-slate-200 dark:border-gold-400/50 space-y-8">
+                    <!-- Degree -->
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-brand-600 ring-4 ring-white dark:ring-[#07160e]"></span>
+                        <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-gold-400">2023 – Ongoing</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white dark:bg-gold-500/15 text-gold-600 dark:text-gold-400 border border-gold-400/50">CGPA: 2.82</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">Bachelor of Business Administration (Hons)</h3>
+                            <p class="text-sm font-medium text-slate-700 dark:text-emerald-200 mt-0.5">University of Technology Sarawak</p>
+                            <p class="text-sm text-slate-500 dark:text-emerald-100/75 mt-2.5 leading-relaxed">
+                                <strong class="text-slate-800 dark:text-white">Final Year Project (MBB3743):</strong> The Relative Advantage of TikTok and Its Perceived Impact on Business Value: A Study Among Students in Sibu, Sarawak.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- STPM / Form 6 -->
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-gold-500 ring-4 ring-white dark:ring-[#07160e]"></span>
+                        <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gold-400">2021 – 2023</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900 border border-slate-200 dark:border-gold-500/30 text-slate-600 dark:text-emerald-200">MUET: Band 4</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">Sijil Tinggi Persekolahan Malaysia (STPM) / Form 6</h3>
+                            <p class="text-sm font-medium text-slate-700 dark:text-emerald-200 mt-0.5">SMK St. Joseph Kuching</p>
+                            <p class="text-sm text-slate-500 dark:text-emerald-100/75 mt-2">
+                                Stream: Social Science • MUET: Band 4
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- SPM / Form 5 -->
+                    <div class="relative">
+                        <span class="absolute -left-[30px] top-1.5 w-3 h-3 rounded-full bg-slate-300 dark:bg-brand-600 ring-4 ring-white dark:ring-[#07160e]"></span>
+                        <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-gold-400">2017 – 2020</span>
+                                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-white dark:bg-brand-900 border border-slate-200 dark:border-gold-500/30 text-slate-600 dark:text-emerald-200">Secondary Education</span>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-2">Sijil Pelajaran Malaysia (SPM)</h3>
+                            <p class="text-sm font-medium text-slate-700 dark:text-emerald-200 mt-0.5">SMK La Salle Klang</p>
+                            <p class="text-sm text-slate-500 dark:text-emerald-100/75 mt-2 leading-relaxed">
+                                Completed secondary education including credits in Bahasa Melayu, English, and Mathematics.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Competencies / Skills Section -->
+    <section id="skills" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">05 / Core Competencies</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Skills & Capabilities</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Skill 1 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="table" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Microsoft Excel</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">Dataset cleaning, survey tabulation & structured reporting.</p>
+                </div>
+            </div>
+
+            <!-- Skill 2 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="line-chart" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Data Analysis</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">Quantitative research evaluation & performance metrics tracking.</p>
+                </div>
+            </div>
+
+            <!-- Skill 3 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="store" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">E-Commerce Operations</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">TikTok Shop affiliate merchandising & conversion optimization.</p>
+                </div>
+            </div>
+
+            <!-- Skill 4 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="megaphone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Digital Marketing</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">Content reach strategy & audience engagement optimization.</p>
+                </div>
+            </div>
+
+            <!-- Skill 5 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="search-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Competitor Analysis</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">Benchmarking digital value propositions & product positioning.</p>
+                </div>
+            </div>
+
+            <!-- Skill 6 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="kanban" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Project Coordination</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">End-to-end research execution, timelines & deliverables.</p>
+                </div>
+            </div>
+
+            <!-- Skill 7 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="presentation" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Public Speaking</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">Prepared presentations, impromptu speaking & poster pitching.</p>
+                </div>
+            </div>
+
+            <!-- Skill 8 -->
+            <div class="bg-white dark:bg-[#0b2115] border border-slate-200/80 dark:border-gold-500/25 rounded-2xl p-5 flex items-start gap-4 hover:border-brand-600/40 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-white dark:bg-brand-900 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/50 flex items-center justify-center shrink-0">
+                    <i data-lucide="languages" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Bilingual (EN / BM)</h3>
+                    <p class="text-xs text-slate-500 dark:text-emerald-100/65 mt-1">Professional communication in English (MUET Band 4) & Bahasa Melayu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Direct Inquiry Section (Ultra-Clean White Card with Subtle Green & Gold Accents) -->
+    <section id="contact" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="bg-white dark:bg-[#0b2115] border border-slate-200 dark:border-gold-400/60 rounded-3xl p-8 sm:p-12 overflow-hidden relative shadow-lg shadow-slate-100 dark:shadow-none">
+            <!-- Top Championship Green & Gold Accent Bar -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-600 via-gold-400 to-brand-600"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
+                <!-- Left Direct Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">06 / The Clubhouse</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Let's Discuss Opportunities
+                    </h2>
+                    <p class="text-slate-500 dark:text-emerald-100/80 text-sm sm:text-base leading-relaxed">
+                        Open to business administration internships, management trainee programs, e-commerce operations, and market research roles across Sarawak and Malaysia.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Phone Card -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-gold-400/25">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-white dark:bg-gold-400/15 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/40 flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 dark:text-emerald-200/70">Phone / WhatsApp</p>
+                                    <p class="font-semibold text-sm text-slate-900 dark:text-white">014-2346319</p>
+                                </div>
+                            </div>
+                            <button onclick="copyContact('014-2346319', 'Phone number')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-600 text-slate-700 hover:text-white dark:bg-gold-500/20 dark:hover:bg-gold-500/30 dark:text-gold-300 border border-slate-200 hover:border-brand-600 dark:border-gold-400/30 text-xs font-medium transition-colors">
+                                Copy
+                            </button>
+                        </div>
+
+                        <!-- Email Card -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-brand-900/60 border border-slate-200 dark:border-gold-400/25">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-white dark:bg-gold-400/15 text-brand-600 dark:text-gold-400 border border-slate-200 dark:border-gold-400/40 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div class="truncate">
+                                    <p class="text-xs text-slate-400 dark:text-emerald-200/70">Email Address</p>
+                                    <p class="font-semibold text-sm text-slate-900 dark:text-white truncate">emmanuelchristian2003@gmail.com</p>
+                                </div>
+                            </div>
+                            <button onclick="copyContact('emmanuelchristian2003@gmail.com', 'Email address')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-600 text-slate-700 hover:text-white dark:bg-gold-500/20 dark:hover:bg-gold-500/30 dark:text-gold-300 border border-slate-200 hover:border-brand-600 dark:border-gold-400/30 text-xs font-medium transition-colors shrink-0 ml-2">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Quick Message Form -->
+                <div class="lg:col-span-7 bg-white dark:bg-brand-900/50 border border-slate-200 dark:border-gold-400/25 rounded-2xl p-6 sm:p-8">
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Send a Direct Message</h3>
+                    <p class="text-xs text-slate-400 dark:text-emerald-200/70 mb-6">Draft a quick inquiry to open directly in your email client.</p>
+
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-medium text-slate-700 dark:text-emerald-100 mb-1.5">Your Name / Company</label>
+                                <input type="text" id="sender-name" required placeholder="e.g., Sarah Tan — HR Manager" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-brand-950/80 border border-slate-200 dark:border-gold-400/30 text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-emerald-200/40 focus:outline-none focus:border-brand-600 dark:focus:border-gold-400">
+                            </div>
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-medium text-slate-700 dark:text-emerald-100 mb-1.5">Inquiry Type</label>
+                                <select id="sender-subject" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-brand-950/80 border border-slate-200 dark:border-gold-400/30 text-sm text-slate-800 dark:text-white focus:outline-none focus:border-brand-600 dark:focus:border-gold-400">
+                                    <option value="Internship Opportunity">Internship Opportunity</option>
+                                    <option value="Full-Time / Graduate Role">Full-Time / Graduate Role</option>
+                                    <option value="E-Commerce / Affiliate Collaboration">E-Commerce / Affiliate Collaboration</option>
+                                    <option value="General Networking">General Networking</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-xs font-medium text-slate-700 dark:text-emerald-100 mb-1.5">Message</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Hi Emmanuel, we reviewed your portfolio and would like to connect regarding..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-brand-950/80 border border-slate-200 dark:border-gold-400/30 text-sm text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-emerald-200/40 focus:outline-none focus:border-brand-600 dark:focus:border-gold-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-xs">
+                            <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                            <span>Compose Email to Emmanuel</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-100 dark:border-gold-500/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 dark:text-emerald-200/60">
+        <p>© 2026 Emmanuel Christian Nyambang. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+            <a href="#hero" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">Top</a>
+            <a href="#projects" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">Projects</a>
+            <a href="#education" class="hover:text-brand-600 dark:hover:text-gold-400 transition-colors">Education</a>
+        </div>
+    </footer>
+
+    <!-- Case Study Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white dark:bg-[#0b2115] border border-slate-200 dark:border-gold-400/50 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative animate-fade-in">
+            <button onclick="closeModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl bg-white border border-slate-200 dark:border-none dark:bg-brand-900 text-slate-600 dark:text-gold-400 hover:border-brand-600/40 dark:hover:bg-brand-800 transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <span id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-gold-500/15 text-gold-600 dark:text-gold-400 border border-gold-400/50 mb-3"></span>
+            <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white pr-8"></h3>
+            <div id="modal-body" class="mt-4 space-y-3 text-sm text-slate-600 dark:text-emerald-100/80 leading-relaxed"></div>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-gold-500/20 flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 transition-colors">
+                    Close Details
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ensure Lucide icons render reliably once DOM and script are ready
+        function renderIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderIcons);
+        window.addEventListener('load', renderIcons);
+        renderIcons();
+
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.classList.add('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+            localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+            renderIcons();
+        });
+
+        // Mobile Navigation Drawer
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Project Category Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+// ... existing code ... -->
